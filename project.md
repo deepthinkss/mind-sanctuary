@@ -51,7 +51,7 @@ Email/password sign-up and sign-in are available in `AuthForm.tsx`. On each visi
 
 ### Main UI responsibilities
 
-- `Dashboard.tsx` coordinates note loading, filtering, views, AI actions, folder state, retry/error state, and note persistence. Dashboard state such as active filters, generated questions, and transient processing status is held in React state.
+- `Dashboard.tsx` coordinates note loading, filtering, views, AI actions, folder state, retry/error state, and note persistence. Its “How it works” section runs a sample recipe note through `process-note` with the account's saved folder list and filing guidance, then shows the returned summary, tags, and folder without saving a note.
 - `NoteInput.tsx` captures a title and note body, requests AI processing, and lets the user edit the returned summary, tags, and folder before saving. If a save fails, it keeps the draft and AI preview open, shows the error, and offers a retry.
 - `NoteCard.tsx` displays and edits a note, including its title, folder, tags, pin state, history, and AI actions.
 - `FolderSidebar.tsx` lists and manages folders and filters the note view.
@@ -130,4 +130,4 @@ roadmap.md                  Current feature completion and outstanding validatio
 
 ## Current validation status
 
-The signed-in preview filing test passed: the folder list and cooking-related filing guidance were saved and survived reload, the filing preview selected `Recipes` for an unambiguous cooking note, and a real saved note appeared in `Recipes`. The save-retry flow was also verified in the signed-in preview by simulating a temporary insert failure: the title, body, and AI review stayed open; a clear error and `Retry save` action appeared; retry succeeded; and exactly one matching note remained after reload. See `roadmap.md` for current validation status.
+Signed-in preview verification passed: the saved Recipes guidance (“Anything about cooking, food, or recipes goes to Recipes. Receipts and invoices go to Finance.”) appeared in the “How it works” section, and its live sample returned folder `Recipes`, a summary, and tags without saving a note. A real saved cooking note also appeared in `Recipes`. The save-retry flow was re-run: one insert failure was simulated; the title, body, and AI review stayed open with a clear error and `Retry save`; retry succeeded; and exactly one matching note remained after reload. See `roadmap.md` for current validation status.

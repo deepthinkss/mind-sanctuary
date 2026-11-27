@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FolderSettingsRouteImport } from './routes/folder-settings'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as RecipesRouteImport } from './routes/recipes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const HistoryRoute = HistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecipesRoute = RecipesRouteImport.update({
+  id: '/recipes',
+  path: '/recipes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/folder-settings': typeof FolderSettingsRoute
   '/history': typeof HistoryRoute
+  '/recipes': typeof RecipesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/folder-settings': typeof FolderSettingsRoute
   '/history': typeof HistoryRoute
+  '/recipes': typeof RecipesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/folder-settings': typeof FolderSettingsRoute
   '/history': typeof HistoryRoute
+  '/recipes': typeof RecipesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/folder-settings' | '/history'
+  fullPaths: '/' | '/folder-settings' | '/history' | '/recipes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/folder-settings' | '/history'
-  id: '__root__' | '/' | '/folder-settings' | '/history'
+  to: '/' | '/folder-settings' | '/history' | '/recipes'
+  id: '__root__' | '/' | '/folder-settings' | '/history' | '/recipes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FolderSettingsRoute: typeof FolderSettingsRoute
   HistoryRoute: typeof HistoryRoute
+  RecipesRoute: typeof RecipesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recipes': {
+      id: '/recipes'
+      path: '/recipes'
+      fullPath: '/recipes'
+      preLoaderRoute: typeof RecipesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FolderSettingsRoute: FolderSettingsRoute,
   HistoryRoute: HistoryRoute,
+  RecipesRoute: RecipesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

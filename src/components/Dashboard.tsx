@@ -18,11 +18,11 @@ import { TopicClusters } from "@/components/TopicClusters";
 import { TodoList } from "@/components/TodoList";
 import { GraphView } from "@/components/GraphView";
 import { GoalsView } from "@/components/GoalsView";
-import { Brain, LogOut, FileText, Clock, LayoutGrid, Focus, BarChart3, Network, ListTodo, Share2, Target, RotateCw, Loader2, History, Settings2, ArrowRight, Sparkles } from "lucide-react";
+import { Brain, LogOut, FileText, Clock, LayoutGrid, Focus, BarChart3, Network, ListTodo, Share2, Target, RotateCw, Loader2, History, Settings2, ArrowRight, Sparkles, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Tables } from "@/integrations/supabase/types";
 import { toast } from "sonner";
-import { ClientOnly, Link } from "@tanstack/react-router";
+import { ClientOnly, getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { HealthStatus } from "@/components/HealthStatus";
 import { AiActivityBanner, type AiErrorMap, type AiSuccess } from "@/components/AiActivityBanner";
 import { normalizeFolderName } from "@/lib/folders";
@@ -35,10 +35,13 @@ import {
 } from "@/lib/folderSettings";
 
 type NoteWithMeta = Tables<"notes"> & { _questions?: string[] };
+const HomeRoute = getRouteApi("/");
 
 const HOW_IT_WORKS_SAMPLE = "I simmered San Marzano tomatoes with garlic and basil for three hours, and saved the ingredients and timing for next time.";
 
 export function Dashboard() {
+  const { editNote } = HomeRoute.useSearch();
+  const navigate = useNavigate();
   const [notes, setNotes] = useState<NoteWithMeta[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [search, setSearch] = useState("");
@@ -160,6 +163,11 @@ export function Dashboard() {
       });
     }).finally(() => setFolderSettingsReady(true));
   }, []);
+
+  useEffect(() => {
+    if (!editNote || !notes.some((note) => note.id === editNote)) return;
+    void navigate({ to: "/", search: { editNote: undefined }, replace: true });
+  }, [editNote, notes, navigate]);
 
   const runHowItWorksSample = async () => {
     if (!folderSettingsReady || isRunningSample) return;
@@ -622,6 +630,11 @@ export function Dashboard() {
               <History className="h-4 w-4" />
             </Link>
           </Button>
+          <Button asChild variant="ghost" size="icon" title="Recipes">
+            <Link to="/recipes" aria-label="Recipes">
+              <BookOpen className="h-4 w-4" />
+            </Link>
+          </Button>
           <Button asChild variant="ghost" size="icon" title="Folder settings">
             <Link to="/folder-settings" aria-label="Folder settings">
               <Settings2 className="h-4 w-4" />
@@ -817,7 +830,7 @@ export function Dashboard() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filteredNotes.map((note) => (
-            <NoteCard key={note.id} note={note} retryError={retryErrors[note.id]} isAiProcessing={processingIds.has(note.id)} onDelete={handleDelete} onEdit={handleEdit} onTogglePin={handleTogglePin} onUpdateTags={handleUpdateTags} onUpdateFolder={handleUpdateFolder} folderOptions={folders} onRewrite={handleRewrite} onGenerateQuestions={handleGenerateQuestions} onRetryProcess={handleRetryProcess} />
+            <NoteCard key={note.id} note={note} startInEditMode={editNote === note.id} retryError={retryErrors[note.id]} isAiProcessing={processingIds.has(note.id)} onDelete={handleDelete} onEdit={handleEdit} onTogglePin={handleTogglePin} onUpdateTags={handleUpdateTags} onUpdateFolder={handleUpdateFolder} folderOptions={folders} onRewrite={handleRewrite} onGenerateQuestions={handleGenerateQuestions} onRetryProcess={handleRetryProcess} />
           ))}
         </div>
       )}

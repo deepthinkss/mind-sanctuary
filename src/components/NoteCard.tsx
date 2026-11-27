@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Folder, Trash2, Pencil, Check, X, Loader2, Pin, PinOff, Plus, RefreshCw, HelpCircle, ChevronDown, Download, History, Sparkles, AlertTriangle, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ import {
 
 interface NoteCardProps {
   note: Tables<"notes">;
+  startInEditMode?: boolean;
   isAiProcessing?: boolean;
   retryError?: string;
   folderOptions?: string[];
@@ -31,8 +32,9 @@ interface NoteCardProps {
   onRetryProcess?: (id: string) => Promise<boolean | void>;
 }
 
-export function NoteCard({ note, isAiProcessing = false, retryError, folderOptions = [], onDelete, onEdit, onTogglePin, onUpdateTags, onUpdateFolder, onRewrite, onGenerateQuestions, onRetryProcess }: NoteCardProps) {
-  const [isEditing, setIsEditing] = useState(false);
+export function NoteCard({ note, startInEditMode = false, isAiProcessing = false, retryError, folderOptions = [], onDelete, onEdit, onTogglePin, onUpdateTags, onUpdateFolder, onRewrite, onGenerateQuestions, onRetryProcess }: NoteCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isEditing, setIsEditing] = useState(startInEditMode);
   const [editTitle, setEditTitle] = useState(note.title);
   const [editContent, setEditContent] = useState(note.content);
   const [isSaving, setIsSaving] = useState(false);
@@ -47,6 +49,12 @@ export function NoteCard({ note, isAiProcessing = false, retryError, folderOptio
   const [isEditingFolder, setIsEditingFolder] = useState(false);
   const [folderInput, setFolderInput] = useState(note.folder || "Uncategorized");
   const [isSavingFolder, setIsSavingFolder] = useState(false);
+
+  useEffect(() => {
+    if (startInEditMode) {
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [startInEditMode]);
 
   const commitFolder = async () => {
     if (!onUpdateFolder || isSavingFolder) return;
@@ -155,7 +163,7 @@ export function NoteCard({ note, isAiProcessing = false, retryError, folderOptio
   const isLocked = isRetrying || isAiProcessing;
 
   return (
-    <div className={`group relative flex flex-col rounded-lg border bg-card p-3 shadow-sm transition-colors hover:bg-surface-hover sm:p-4 ${note.pinned ? "border-primary/40 ring-1 ring-primary/20" : ""} ${isLocked ? "pointer-events-none opacity-70" : ""} ${isHighlighted ? "animate-card-highlight" : ""}`}>
+    <div ref={cardRef} className={`group relative flex flex-col rounded-lg border bg-card p-3 shadow-sm transition-colors hover:bg-surface-hover sm:p-4 ${note.pinned ? "border-primary/40 ring-1 ring-primary/20" : ""} ${isLocked ? "pointer-events-none opacity-70" : ""} ${isHighlighted ? "animate-card-highlight" : ""}`}>
       <div className="mb-2 flex items-start justify-between">
         {isEditingFolder ? (
           <div className="flex items-center gap-1">

@@ -6,6 +6,10 @@ import { Dashboard } from "@/components/Dashboard";
 import type { Session } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { editNote?: string } => {
+    const editNote = search["editNote"];
+    return typeof editNote === "string" ? { editNote } : {};
+  },
   component: Index,
   head: () => ({
     meta: [

@@ -1,0 +1,1 @@
+Use top-level TanStack file routes for standalone collections, and optional search parameters for cross-route edit intent, so collection links can open the existing editor without duplicating it.

@@ -7,3 +7,4 @@
 - [x] Add a “How it works” sample note walkthrough using the user's saved Recipes filing guidance and live AI filing result.
 - [x] Verify save-failure recovery in the signed-in preview: simulate an insert failure, confirm the draft and retry option remain, retry successfully, and confirm exactly one note persists after reload.
 - [x] Re-run the signed-in save-retry flow on the current preview: one simulated failure, successful retry, and exactly one matching note confirmed after reload.
+- [x] Add the Recipes index at `/recipes` with titles, tags, and Quick edit links; verify saving a recipe, opening its Quick edit link, and returning to the editor in the preview using a temporary test account.

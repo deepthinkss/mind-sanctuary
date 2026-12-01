@@ -131,5 +131,36 @@ roadmap.md                  Current feature completion and outstanding validatio
 ```
 
 ## Current validation status
-
-Signed-in preview verification passed: the saved Recipes guidance (“Anything about cooking, food, or recipes goes to Recipes. Receipts and invoices go to Finance.”) appeared in the “How it works” section, and its live sample returned folder `Recipes`, a summary, and tags without saving a note. A real saved cooking note also appeared in `Recipes`. The save-retry flow was re-run: one insert failure was simulated; the title, body, and AI review stayed open with a clear error and `Retry save`; retry succeeded; and exactly one matching note remained after reload. The `/recipes` walkthrough was also verified using a temporary test account: a recipe was saved, appeared in the index with tags, and its Quick edit link returned to the Dashboard with the saved title and text open in the editor. This did not use or change the user's account. See `roadmap.md` for current validation status.
+Milestone: Recipe Categorization, Save Reliability & /recipes Walkthrough Verification
+Verified
+Milestone 1 – Recipes Guidance Integration
+- Verified that the saved Recipes guidance appears in the How it works section.
+- Confirmed the guidance: “Anything about cooking, food, or recipes goes to Recipes. Receipts and invoices go to Finance.”
+- Tested the live sample and confirmed it returned:
+  - Folder: Recipes
+  - Summary
+  - Relevant tags
+- Verified that the sample did not save a note.
+Milestone 2 – Recipe Categorization Validation
+- Saved a real cooking note.
+- Confirmed that the note was automatically categorized and appeared in the Recipes folder.
+Milestone 3 – Save Failure & Retry Handling
+- Simulated one insert failure during the save process.
+- Verified that the following remained intact:
+  - Title
+  - Note body
+  - AI review
+- Confirmed that the editor remained open and displayed a clear error with a Retry save option.
+- Retried the save successfully.
+- Reloaded and verified that exactly one matching note existed, preventing duplicate inserts.
+Milestone 4 – /recipes End-to-End Walkthrough
+- Verified the complete walkthrough using a temporary test account.
+- Successfully saved a recipe.
+- Confirmed that it appeared in the Recipes index with its tags.
+- Tested the Quick edit link.
+- Verified that it redirected to the Dashboard with the saved title and text already open in the editor.
+Milestone 5 – Account Safety & Validation Status
+- All walkthrough testing was performed using a temporary test account.
+- No actions were performed on or changes made to the user's actual account.
+- Refer to roadmap.md for the latest validation status and remaining work.
+Overall Result: All five milestones have been successfully verified.

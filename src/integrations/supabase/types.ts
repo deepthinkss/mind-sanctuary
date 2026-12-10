@@ -22,6 +22,7 @@ export type Database = {
           note_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           goal_id: string
@@ -63,6 +64,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           target_note_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number
           created_at?: string
@@ -141,6 +144,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           change_type?: string
           content: string
@@ -188,6 +192,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -223,6 +228,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           folders?: string[]

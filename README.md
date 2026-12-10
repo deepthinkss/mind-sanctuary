@@ -75,7 +75,7 @@ supabase/
 - Authentication (Supabase)
 - Smart AI note processing
 - Search + folder filtering
-- Recipes index with saved recipe titles, tags, and Quick edit links (verified in the preview using a temporary test account)
+- Recipes index with saved recipe titles, tags, and Quick edit links; verified a saved recipe appeared and Quick edit opened it in the editor using a temporary test account
 - Editable note titles and per-user folder names and AI filing guidance
 - Save failures retain the draft and offer retry; the same note ID is reused to prevent duplicates (verified in the signed-in preview, including one-note persistence after retry)
 - Responsive UI with dark mode  

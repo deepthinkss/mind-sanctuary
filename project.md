@@ -131,36 +131,17 @@ roadmap.md                  Current feature completion and outstanding validatio
 ```
 
 ## Current validation status
-Milestone: Recipe Categorization, Save Reliability & /recipes Walkthrough Verification
-Verified
-Milestone 1 – Recipes Guidance Integration
-- Verified that the saved Recipes guidance appears in the How it works section.
-- Confirmed the guidance: “Anything about cooking, food, or recipes goes to Recipes. Receipts and invoices go to Finance.”
-- Tested the live sample and confirmed it returned:
-  - Folder: Recipes
-  - Summary
-  - Relevant tags
-- Verified that the sample did not save a note.
-Milestone 2 – Recipe Categorization Validation
-- Saved a real cooking note.
-- Confirmed that the note was automatically categorized and appeared in the Recipes folder.
-Milestone 3 – Save Failure & Retry Handling
-- Simulated one insert failure during the save process.
-- Verified that the following remained intact:
-  - Title
-  - Note body
-  - AI review
-- Confirmed that the editor remained open and displayed a clear error with a Retry save option.
-- Retried the save successfully.
-- Reloaded and verified that exactly one matching note existed, preventing duplicate inserts.
-Milestone 4 – /recipes End-to-End Walkthrough
-- Verified the complete walkthrough using a temporary test account.
-- Successfully saved a recipe.
-- Confirmed that it appeared in the Recipes index with its tags.
-- Tested the Quick edit link.
-- Verified that it redirected to the Dashboard with the saved title and text already open in the editor.
-Milestone 5 – Account Safety & Validation Status
-- All walkthrough testing was performed using a temporary test account.
-- No actions were performed on or changes made to the user's actual account.
-- Refer to roadmap.md for the latest validation status and remaining work.
-Overall Result: All five milestones have been successfully verified.
+### Recipe features — verified
+- Folder Settings: added **Recipes**, removed **Travel**, saved the changed list and filing guidance, then reloaded and confirmed both changes persisted.
+- How it works: the saved Recipes guidance appeared in the walkthrough. Running the cooking sample returned **Recipes**, a summary, and relevant tags; the sample did not create a note.
+- Real filing: saved a cooking note and confirmed it was filed in **Recipes** and appeared in the folder.
+- Recipes index (`/recipes`): saved a recipe, confirmed its title and tags appeared in the list, and used **Quick edit** to return to the Dashboard with that note open in the editor.
+- Filing scope observed: the tested cooking/recipe note was filed in Recipes. A restaurant-outing review was classified as Personal, so this verification does not establish that every restaurant-related note will be filed as a recipe.
+
+### Save retry — verified
+- Simulated one failed note insert and confirmed the title, body, and AI review remained open with a clear **Retry save** option.
+- Retried successfully and confirmed exactly one matching note remained after reload.
+
+### Test-account safety
+- Recipe walkthrough and save-retry checks used a temporary test account; no changes were made to the user's actual account.
+- Refer to roadmap.md for the tracked feature completion status.

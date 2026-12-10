@@ -2,9 +2,9 @@
 - [x] Add per-user folder and AI filing settings storage.
 - [x] Build the Folder Settings page with an AI-powered sample filing preview and navigation.
 - [x] Apply saved folder settings across note processing and normalization; verify the preview and build.
-- [x] Run a signed-in end-to-end filing test: save folder settings and guidance, verify persistence after reload, run the filing preview, and confirm a real cooking note lands in Recipes.
+- [x] Run a signed-in end-to-end filing test: add Recipes and remove Travel, save folder guidance, verify settings persist after reload, confirm the cooking sample previews as Recipes without saving, and confirm a real cooking note lands in Recipes.
 - [x] Add Lovable Cloud email/password sign-up and login, with user-owned data retained across visits.
 - [x] Add a “How it works” sample note walkthrough using the user's saved Recipes filing guidance and live AI filing result.
 - [x] Verify save-failure recovery in the signed-in preview: simulate an insert failure, confirm the draft and retry option remain, retry successfully, and confirm exactly one note persists after reload.
 - [x] Re-run the signed-in save-retry flow on the current preview: one simulated failure, successful retry, and exactly one matching note confirmed after reload.
-- [x] Add the Recipes index at `/recipes` with titles, tags, and Quick edit links; verify saving a recipe, opening its Quick edit link, and returning to the editor in the preview using a temporary test account.
+- [x] Add the Recipes index at `/recipes` with titles, tags, and Quick edit links; verify a saved recipe appears and Quick edit returns to its open editor using a temporary test account.

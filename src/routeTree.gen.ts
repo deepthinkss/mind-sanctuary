@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FolderSettingsRouteImport } from './routes/folder-settings'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as RecipesRouteImport } from './routes/recipes'
+import { Route as RecipesNewRouteImport } from './routes/recipes.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,39 +35,53 @@ const RecipesRoute = RecipesRouteImport.update({
   path: '/recipes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecipesNewRoute = RecipesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => RecipesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/folder-settings': typeof FolderSettingsRoute
   '/history': typeof HistoryRoute
-  '/recipes': typeof RecipesRoute
+  '/recipes': typeof RecipesRouteWithChildren
+  '/recipes/new': typeof RecipesNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/folder-settings': typeof FolderSettingsRoute
   '/history': typeof HistoryRoute
-  '/recipes': typeof RecipesRoute
+  '/recipes': typeof RecipesRouteWithChildren
+  '/recipes/new': typeof RecipesNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/folder-settings': typeof FolderSettingsRoute
   '/history': typeof HistoryRoute
-  '/recipes': typeof RecipesRoute
+  '/recipes': typeof RecipesRouteWithChildren
+  '/recipes/new': typeof RecipesNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/folder-settings' | '/history' | '/recipes'
+  fullPaths: '/' | '/folder-settings' | '/history' | '/recipes' | '/recipes/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/folder-settings' | '/history' | '/recipes'
-  id: '__root__' | '/' | '/folder-settings' | '/history' | '/recipes'
+  to: '/' | '/folder-settings' | '/history' | '/recipes' | '/recipes/new'
+  id:
+    | '__root__'
+    | '/'
+    | '/folder-settings'
+    | '/history'
+    | '/recipes'
+    | '/recipes/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FolderSettingsRoute: typeof FolderSettingsRoute
   HistoryRoute: typeof HistoryRoute
-  RecipesRoute: typeof RecipesRoute
+  RecipesRoute: typeof RecipesRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -99,14 +114,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecipesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recipes/new': {
+      id: '/recipes/new'
+      path: '/new'
+      fullPath: '/recipes/new'
+      preLoaderRoute: typeof RecipesNewRouteImport
+      parentRoute: typeof RecipesRoute
+    }
   }
 }
+
+interface RecipesRouteChildren {
+  RecipesNewRoute: typeof RecipesNewRoute
+}
+
+const RecipesRouteChildren: RecipesRouteChildren = {
+  RecipesNewRoute: RecipesNewRoute,
+}
+
+const RecipesRouteWithChildren =
+  RecipesRoute._addFileChildren(RecipesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FolderSettingsRoute: FolderSettingsRoute,
   HistoryRoute: HistoryRoute,
-  RecipesRoute: RecipesRoute,
+  RecipesRoute: RecipesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

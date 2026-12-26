@@ -8,3 +8,4 @@
 - [x] Verify save-failure recovery in the signed-in preview: simulate an insert failure, confirm the draft and retry option remain, retry successfully, and confirm exactly one note persists after reload.
 - [x] Re-run the signed-in save-retry flow on the current preview: one simulated failure, successful retry, and exactly one matching note confirmed after reload.
 - [x] Add the Recipes index at `/recipes` with titles, tags, and Quick edit links; verify a saved recipe appears and Quick edit returns to its open editor using a temporary test account.
+- [ ] Finish `/recipes/new` as a reachable recipe filing preview and verify its submit action saves into `/recipes`.

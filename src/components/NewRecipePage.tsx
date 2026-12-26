@@ -8,7 +8,6 @@ import { AiProgress } from "@/components/AiProgress";
 import type { AiPreview } from "@/components/NoteInput";
 import { supabase } from "@/integrations/supabase/client";
 import { loadFolderSettings, processNoteBody } from "@/lib/folderSettings";
-import { normalizeWithUserFolders } from "@/lib/folderSettings";
 import { toast } from "sonner";
 
 export function NewRecipePage() {
@@ -96,8 +95,7 @@ export function NewRecipePage() {
       if (userError) throw userError;
       if (!user || user.id !== session.user.id) throw new Error("Your sign-in expired. Sign in again before saving this recipe.");
 
-      const settings = await loadFolderSettings();
-      const folder = normalizeWithUserFolders(preview.folder, settings.folders);
+      const folder = "Recipes";
       const noteTitle = title.trim() || content.split(/\r?\n/)[0]?.trim().slice(0, 120) || "Untitled recipe";
       const noteData = {
         title: noteTitle,
@@ -137,12 +135,8 @@ export function NewRecipePage() {
       }
 
       saveIdRef.current = null;
-      toast.success(folder.toLowerCase() === "recipes" ? "Recipe saved to Recipes" : `Recipe saved to ${folder}`);
-      if (folder.toLowerCase() === "recipes") {
-        await navigate({ to: "/recipes" });
-      } else {
-        await navigate({ to: "/" });
-      }
+      toast.success("Recipe saved to Recipes");
+      await navigate({ to: "/recipes" });
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : "Could not save this recipe. Please try again.");
     } finally {
@@ -171,8 +165,6 @@ export function NewRecipePage() {
       </main>
     );
   }
-
-  const normalizedPreviewFolder = preview?.folder.trim().toLowerCase();
 
   return (
     <main className="min-h-screen bg-background px-4 py-6 sm:px-8 sm:py-10">
@@ -337,20 +329,11 @@ export function NewRecipePage() {
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-secondary-foreground"><FolderOpen className="h-3.5 w-3.5" /></span>
                       <div>
                         <p className="text-xs font-medium text-muted-foreground">03 · Folder</p>
-                        <h3 className="text-sm font-semibold text-foreground">Where it will be saved</h3>
+                        <h3 className="text-sm font-semibold text-foreground">AI filing suggestion</h3>
                       </div>
                     </div>
-                    <Input
-                      value={preview.folder}
-                      onChange={(event) => setPreview({ ...preview, folder: event.target.value })}
-                      aria-label="Filing folder"
-                      maxLength={32}
-                      disabled={saving}
-                      className="h-9"
-                    />
-                    {normalizedPreviewFolder && normalizedPreviewFolder !== "recipes" && (
-                      <p className="mt-2 text-xs text-muted-foreground">This folder is outside Recipes. Change it to Recipes for it to appear in this list.</p>
-                    )}
+                    <p className="rounded-md border bg-background px-3 py-2 text-sm text-foreground">{preview.folder}</p>
+                    <p className="mt-2 text-xs text-muted-foreground">Submitting from this page always saves the recipe to Recipes.</p>
                   </article>
                 </div>
 
@@ -365,9 +348,9 @@ export function NewRecipePage() {
                 )}
 
                 <div className="mt-5 flex justify-end">
-                  <Button onClick={() => void handleSave()} disabled={saving || !preview.folder.trim()} className="gap-2">
+                  <Button onClick={() => void handleSave()} disabled={saving} className="gap-2">
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-                    {saving ? "Saving recipe…" : saveError ? "Retry save" : "Save recipe"}
+                    {saving ? "Saving recipe…" : saveError ? "Retry save" : "Save to Recipes"}
                   </Button>
                 </div>
               </div>

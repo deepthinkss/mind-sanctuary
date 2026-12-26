@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, ChefHat, Loader2, Pencil, RefreshCw } from "lucide-react";
+import { ArrowLeft, BookOpen, ChefHat, Loader2, Pencil, Plus, RefreshCw } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
 import type { Tables } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
@@ -109,6 +109,9 @@ export function RecipesPage() {
               </p>
             </div>
           </div>
+          <Button asChild size="sm" className="shrink-0 gap-1.5">
+            <Link to="/recipes/new"><Plus className="h-4 w-4" /> Add recipe</Link>
+          </Button>
         </header>
 
         {loading ? (
@@ -128,7 +131,7 @@ export function RecipesPage() {
             <h2 className="font-medium text-foreground">No recipes yet</h2>
             <p className="mt-1 text-sm text-muted-foreground">Notes filed in Recipes will appear here.</p>
             <Button asChild variant="outline" size="sm" className="mt-5">
-              <Link to="/">Back to notes</Link>
+              <Link to="/recipes/new"><Plus className="mr-1.5 h-3.5 w-3.5" /> Add your first recipe</Link>
             </Button>
           </div>
         ) : (
